@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=WiFi Manager
+Name[fa]=مدیر WiFi
+Comment=Manage WiFi connections on Raspberry Pi
+Comment[fa]=مدیریت اتصالات WiFi در رزبری پای
+Exec=/usr/bin/wifi-manager
+Icon=network-wireless
+Terminal=false
+Categories=Network;Utility;
+StartupNotify=true
+StartupWMClass=WiFiManager
