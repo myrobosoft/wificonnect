@@ -21,3 +21,7 @@ Thumbs.db
 # IDE
 .vscode/
 .idea/
+github_pat_*
+*.pub
+github_pat_*
+*.pub
