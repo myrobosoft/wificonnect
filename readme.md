@@ -1,8 +1,40 @@
+# فایل کامل `readme.md` (بدون توضیحات من)
+
+```markdown
 # WiFiConnect (Raspberry Pi WiFi Manager)
 
 > یک مدیر WiFi گرافیکی سبک‌وزن برای Raspberry Pi، با پشتیبانی دو زبانه فارسی/انگلیسی، ساخته شده برای سناریوهایی که رابط گرافیکی سیستم به طور کامل وجود ندارد یا به راحتی از کار می‌افتد.
 >
 > A lightweight graphical WiFi manager for Raspberry Pi, with Persian/English bilingual support. Built for scenarios where the system GUI is missing or unreliable.
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Platform](https://img.shields.io/badge/platform-Raspberry%20Pi%20%7C%20ARM64-red)](https://www.raspberrypi.com/)
+[![Python](https://img.shields.io/badge/python-3.9%2B-blue)](https://www.python.org/)
+
+---
+
+## 📑 فهرست مطالب / Table of Contents
+
+- [🇮🇷 فارسی](#-فارسی)
+  - [چرا این پروژه ساخته شد؟](#چرا-این-پروژه-ساخته-شد)
+  - [ویژگی‌ها](#ویژگیها)
+  - [پیش‌نیازها](#پیشنیازها)
+  - [نصب](#نصب)
+  - [اجرا](#اجرا)
+  - [حذف نصب](#حذف-نصب)
+  - [مجوز](#مجوز)
+- [🇬🇧 English](#-english)
+  - [Why This Project?](#why-this-project)
+  - [Features](#features)
+  - [Prerequisites](#prerequisites)
+  - [Installation](#installation)
+  - [Usage](#usage)
+  - [Uninstallation](#uninstallation)
+  - [License](#license)
+- [📦 Creating a Release](#-creating-a-release)
+- [🤝 Contributing](#-contributing)
+- [💬 Support](#-support)
+- [🙏 Acknowledgements](#-acknowledgements)
 
 ---
 
@@ -12,9 +44,9 @@
 
 در استفاده واقعی، با مشکلات رایجی در مدیریت WiFi در Raspberry Pi مواجه شدیم:
 
-- **رابط گرافیکی سیستم ناپایدار است**: در برخی نسخه‌های Raspberry Pi OS (به ویژه Bookworm و نسخه‌های بعدی با محیط Wayland/Wayfire)، رابط گرافیکی مدیریت شبکه سیستم ممکن است به دلیل به‌روزرسانی یا دلایل ناشناخته ناپدید شود، و کاربران نمی‌توانند از طریق رابط گرافیکی معمول WiFi را مدیریت کنند .
+- **رابط گرافیکی سیستم ناپایدار است**: در برخی نسخه‌های Raspberry Pi OS (به ویژه Bookworm و نسخه‌های بعدی با محیط Wayland/Wayfire)، رابط گرافیکی مدیریت شبکه سیستم ممکن است به دلیل به‌روزرسانی یا دلایل ناشناخته ناپدید شود، و کاربران نمی‌توانند از طریق رابط گرافیکی معمول WiFi را مدیریت کنند.
 - **محیط‌های بدون رابط گرافیکی یا با رابط گرافیکی ناقص**: هنگام استفاده از Raspberry Pi OS Lite، یا زمانی که رابط گرافیکی سیستم خراب است، مدیریت WiFi با خط فرمان آستانه ورود بالایی دارد و برای کاربران عادی مناسب نیست.
-- **رابط خط فرمان دوست‌پذیر نیست**: اگرچه `nmcli` قدرتمند است، اما به خاطر سپردن دستورات و پارامترها برای کاربران غیرحرفه‌ای دشوار است .
+- **رابط خط فرمان دوست‌پذیر نیست**: اگرچه `nmcli` قدرتمند است، اما به خاطر سپردن دستورات و پارامترها برای کاربران غیرحرفه‌ای دشوار است.
 - **پشتیبانی ضعیف از فارسی**: ابزارهای موجود رابط فارسی ندارند و مشکلات نمایش راست به چپ (RTL) و اتصال حروف را حل نکرده‌اند.
 
 بنابراین ما **WiFiConnect** را توسعه دادیم: یک برنامه مدیریت WiFi مستقل با رابط گرافیکی Tkinter، که نیازی به وابستگی به رابط گرافیکی سیستم ندارد، پس از نصب می‌توان آن را به طور مستقل اجرا کرد، و در رابط کاربری فارسی نمایش صحیح RTL و اتصال حروف را فراهم می‌کند.
@@ -87,6 +119,7 @@ Priority: optional
 Architecture: arm64
 Maintainer: myrobosoft
 Description: WiFi Manager GUI for Raspberry Pi
+ A bilingual (Persian/English) graphical WiFi manager for Raspberry Pi.
 EOF
 
 cat > wifi-pkg/usr/share/applications/wifi-manager.desktop << 'EOF'
@@ -119,7 +152,7 @@ sudo dpkg -i wifi-manager_1.0.0_arm64.deb
    python3 wifi_gui.py
    ```
 
-> **نکته**: اگر آیکون برنامه در پنل/نوار وظیفه ظاهر نشد، به دلیل محدودیت پروتکل tray در محیط Wayland سیستم است. برنامه همچنان به طور عادی قابل استفاده است و عملکرد مدیریت WiFi تحت تأثیر قرار نمی‌گیرد .
+> **نکته**: اگر آیکون برنامه در پنل/نوار وظیفه ظاهر نشد، به دلیل محدودیت پروتکل tray در محیط Wayland سیستم است. برنامه همچنان به طور عادی قابل استفاده است و عملکرد مدیریت WiFi تحت تأثیر قرار نمی‌گیرد.
 
 ### حذف نصب
 
@@ -129,7 +162,7 @@ sudo apt remove wifi-manager
 
 ### مجوز
 
-MIT License
+این پروژه تحت مجوز [MIT](LICENSE) منتشر شده است.
 
 ---
 
@@ -139,9 +172,9 @@ MIT License
 
 In real-world usage, we kept running into common problems managing WiFi on Raspberry Pi:
 
-- **Unstable system GUI**: On certain Raspberry Pi OS versions (especially Bookworm and later with the Wayland/Wayfire desktop), the system network management GUI can disappear after updates or for unknown reasons, leaving users unable to manage WiFi through the normal graphical interface .
+- **Unstable system GUI**: On certain Raspberry Pi OS versions (especially Bookworm and later with the Wayland/Wayfire desktop), the system network management GUI can disappear after updates or for unknown reasons, leaving users unable to manage WiFi through the normal graphical interface.
 - **Headless or GUI-less environments**: When using Raspberry Pi OS Lite, or when the desktop environment is broken, managing WiFi via the command line has a high barrier to entry for regular users.
-- **Unfriendly CLI**: While `nmcli` is powerful, memorizing commands and parameters is not practical for non-technical users .
+- **Unfriendly CLI**: While `nmcli` is powerful, memorizing commands and parameters is not practical for non-technical users.
 - **Poor Persian support**: Existing tools have no Persian interface and do not handle RTL (right-to-left) rendering or character shaping.
 
 So we built **WiFiConnect**: a standalone graphical WiFi manager built with Tkinter that does not depend on the system GUI, can be launched independently after installation, and renders Persian correctly with proper RTL and character shaping.
@@ -214,6 +247,7 @@ Priority: optional
 Architecture: arm64
 Maintainer: myrobosoft
 Description: WiFi Manager GUI for Raspberry Pi
+ A bilingual (Persian/English) graphical WiFi manager for Raspberry Pi.
 EOF
 
 cat > wifi-pkg/usr/share/applications/wifi-manager.desktop << 'EOF'
@@ -246,7 +280,7 @@ After installation, you can launch the app in three ways:
    python3 wifi_gui.py
    ```
 
-> **Note**: If the app icon does not appear in the panel/taskbar, this is due to tray protocol limitations in the Wayland desktop. The app remains fully functional and WiFi management is unaffected .
+> **Note**: If the app icon does not appear in the panel/taskbar, this is due to tray protocol limitations in the Wayland desktop. The app remains fully functional and WiFi management is unaffected.
 
 ### Uninstallation
 
@@ -256,21 +290,68 @@ sudo apt remove wifi-manager
 
 ### License
 
-MIT License
+This project is released under the [MIT License](LICENSE).
 
 ---
 
-## 📦 Creating a Release (for maintainers)
+## 📦 Creating a Release
+
+### For maintainers (English)
 
 To publish a new version:
 
-1. Build the `.deb` package (see installation instructions above)
+1. Build the `.deb` package (see installation instructions above, or run `./build-deb.sh`)
 2. Go to GitHub → Releases → "Draft a new release"
 3. Create a new tag (e.g., `v1.0.0`)
 4. Upload the `.deb` file as a release asset
 5. Publish the release
 
 Users can then download and install directly from the Releases page.
+
+### برای نگه‌دارندگان (فارسی)
+
+برای انتشار نسخه جدید:
+
+1. بسته `.deb` را بسازید (دستورات نصب از منبع را ببینید، یا `./build-deb.sh` را اجرا کنید)
+2. به GitHub → Releases → "Draft a new release" بروید
+3. یک تگ جدید بسازید (مثلاً `v1.0.0`)
+4. فایل `.deb` را به عنوان asset آپلود کنید
+5. Release را منتشر کنید
+
+---
+
+## 🤝 Contributing
+
+### مشارکت (فارسی)
+
+از مشارکت شما استقبال می‌کنیم! برای مشارکت:
+
+1. مخزن را Fork کنید
+2. یک شاخه ویژگی بسازید (`git checkout -b feature/amazing-feature`)
+3. تغییرات را کامیت کنید (`git commit -m 'Add some amazing feature'`)
+4. به شاخه push کنید (`git push origin feature/amazing-feature`)
+5. یک Pull Request باز کنید
+
+برای گزارش باگ یا درخواست ویژگی جدید، لطفاً یک [issue](https://github.com/myrobosoft/wificonnect/issues) باز کنید.
+
+### Contributing (English)
+
+Contributions are welcome! To contribute:
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add some amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+For bug reports and feature requests, please open an [issue](https://github.com/myrobosoft/wificonnect/issues).
+
+---
+
+## 💬 Support
+
+- **Issues**: [GitHub Issues](https://github.com/myrobosoft/wificonnect/issues)
+- **پشتیبانی**: برای گزارش مشکل یا سؤال، لطفاً در بخش [Issues](https://github.com/myrobosoft/wificonnect/issues) مطرح کنید.
 
 ---
 
@@ -279,3 +360,8 @@ Users can then download and install directly from the Releases page.
 - [NetworkManager](https://networkmanager.dev/) — underlying network management
 - [PyInstaller](https://pyinstaller.org/) — standalone executable packaging
 - [arabic-reshaper](https://github.com/mpcabd/python-arabic-reshaper) & [python-bidi](https://github.com/MeirKohler/python-bidi) — Persian text shaping and RTL support
+
+---
+
+**Made with ❤️ for the Raspberry Pi community**
+```
